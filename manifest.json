@@ -1,0 +1,28 @@
+
+{
+  "manifest_version": 3,
+  "name": "PROJECT AUTOMATION CONNECTOR",
+  "version": "1.0.0",
+  "description": "Conector local entre Brave e Python.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://learn.better.efekta.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://learn.better.efekta.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
